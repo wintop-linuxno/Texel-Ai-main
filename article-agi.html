@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Будущее AGI - Texel Ai Nexus</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .article-page {
+      background: linear-gradient(180deg, #2F80FF 0%, #4FA3FF 35%, #A8D4FF 70%, #EAF6FF 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .article-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 140px 20px 80px;
+    }
+
+    .article-header {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .article-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: #0050d8;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #0050d8;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    .article-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .article-source {
+      background: rgba(47, 128, 255, 0.1);
+      padding: 16px 24px;
+      border-radius: 12px;
+      border-left: 4px solid #2F80FF;
+    }
+
+    .article-source a {
+      color: #0050d8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .article-source a:hover {
+      text-decoration: underline;
+    }
+
+    .article-content {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      line-height: 1.8;
+      color: #0050d8;
+    }
+
+    .article-content h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 40px 0 20px;
+      color: #0050d8;
+    }
+
+    .article-content h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 30px 0 15px;
+      color: #0050d8;
+    }
+
+    .article-content p {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .article-content ul, .article-content ol {
+      margin: 20px 0 20px 30px;
+    }
+
+    .article-content li {
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(47, 128, 255, 0.1), rgba(168, 212, 255, 0.15));
+      padding: 24px;
+      border-radius: 16px;
+      margin: 30px 0;
+      border-left: 4px solid #2F80FF;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 193, 7, 0.1));
+      padding: 24px;
+      border-radius: 16px;
+      margin: 30px 0;
+      border-left: 4px solid #ff9800;
+    }
+
+    .back-button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #2F80FF, #4FA3FF);
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(47, 128, 255, 0.3);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(47, 128, 255, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .article-title {
+        font-size: 32px;
+      }
+
+      .article-content h2 {
+        font-size: 26px;
+      }
+
+      .article-content h3 {
+        font-size: 20px;
+      }
+
+      .article-header, .article-content {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+<body class="article-page">
+
+<!-- ===== HEADER ===== -->
+  <header class="header">
+    <nav class="navbar container">
+      <div class="brand">
+        <div class="brand-left">
+          <div class="brand-logo">
+            <img src="pic/logo-texel.png" alt="Texel logo" class="brand-logo-img" />
+          </div>
+          <div class="brand-text"></div>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html#home">Главная</a></li>
+        <li><a href="guides.html" class="active">Методички</a></li>
+        <li><a href="articles.html">Статьи</a></li>
+        <li><a href="chatbot.html">Чат Бот</a></li>
+      </ul>
+
+      <a class="profile-icon" href="#auth-modal">
+        <span class="profile-initial">Войти</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ===== МОДАЛКА АВТОРИЗАЦИИ ===== -->
+  <section id="auth-modal" class="auth-modal-wrapper">
+    <div class="auth-modal-overlay"></div>
+    <div class="auth-modal-card">
+      <a href="#close" class="auth-close-btn">✕</a>
+
+      <div class="auth-modal-inner">
+        <div class="auth-head">
+          <div class="auth-eyebrow">Доступ в платформу</div>
+          <h2 class="auth-title">Вход / Регистрация</h2>
+          <p class="auth-desc">
+            Создай профиль, чтобы сохранять методички, следить за прогрессом и получать ранний доступ к инструментам ИИ.
+          </p>
+        </div>
+
+        <div class="auth-forms">
+          <!-- ВХОД -->
+          <div class="auth-block">
+            <h3 class="auth-block-title">Вход</h3>
+            <form id="login-form">
+              <label class="auth-field">
+                <span class="auth-label">Email</span>
+                <input type="email" id="login-email" class="auth-input" placeholder="you@example.com" required />
+              </label>
+
+              <label class="auth-field">
+                <span class="auth-label">Пароль</span>
+                <input type="password" id="login-password" class="auth-input" placeholder="••••••••" required />
+              </label>
+
+              <button type="submit" class="auth-btn">Войти</button>
+            </form>
+          </div>
+
+          <!-- РЕГИСТРАЦИЯ -->
+          <div class="auth-block">
+            <h3 class="auth-block-title">Регистрация</h3>
+            <form id="register-form">
+              <label class="auth-field">
+                <span class="auth-label">Email</span>
+                <input type="email" id="register-email" class="auth-input" placeholder="you@example.com" required />
+              </label>
+
+              <label class="auth-field">
+                <span class="auth-label">Пароль</span>
+                <input type="password" id="register-password" class="auth-input" placeholder="Придумайте пароль (мин. 6 символов)" required minlength="6" />
+              </label>
+
+              <button type="submit" class="auth-btn">Создать аккаунт</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="auth-hint">
+          Все данные надёжно защищены и хранятся в Firebase
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="close"></section>
+
+  <!-- ARTICLE CONTENT -->
+  <div class="article-container">
+    <div class="article-header">
+      <h1 class="article-title">Будущее AGI: мнение исследователей и научных центров</h1>
+      
+      <div class="article-meta">
+        <div class="article-meta-item">
+          <span>📅</span>
+          <span>2024</span>
+        </div>
+        <div class="article-meta-item">
+          <span>⏱</span>
+          <span>16 мин чтения</span>
+        </div>
+        <div class="article-meta-item">
+          <span>🏷</span>
+          <span>AGI, Сильный ИИ, Футурология</span>
+        </div>
+      </div>
+
+      <div class="article-source">
+        <strong>Источник:</strong> 
+        <a href="https://www.ipiutran.ru/" target="_blank" rel="noopener">
+          ИППИ РАН — Институт проблем передачи информации
+        </a>
+      </div>
+    </div>
+
+    <div class="article-content">
+      <h2>Введение: что такое AGI?</h2>
+      
+      <p>
+        <strong>Artificial General Intelligence (AGI)</strong>, или Сильный ИИ — это гипотетическая система 
+        искусственного интеллекта, способная выполнять любую интеллектуальную задачу, которую может выполнить 
+        человек. В отличие от узкого ИИ (Narrow AI), который специализируется на конкретных задачах, 
+        AGI обладает общим интеллектом и способностью к адаптации.
+      </p>
+
+      <div class="highlight-box">
+        <strong>Ключевое отличие:</strong> Современный ИИ может превзойти человека в шахматах (AlphaZero), 
+        распознавании изображений (ResNet) или генерации текста (GPT-4), но не может делать всё это одновременно 
+        и адаптироваться к новым задачам так, как это делает человек.
+      </div>
+
+      <h2>Определения и критерии AGI</h2>
+
+      <h3>Тест Тьюринга и его ограничения</h3>
+      <p>
+        Классический <strong>тест Тьюринга</strong> (1950) предлагал: если человек не может отличить 
+        общение с машиной от общения с человеком, значит, машина "мыслит". Однако:
+      </p>
+      <ul>
+        <li>Современные чат-боты могут обманывать людей, но не обладают пониманием</li>
+        <li>Тест фокусируется только на языковом общении</li>
+        <li>Не проверяет способность к обучению, планированию, творчеству</li>
+      </ul>
+
+      <h3>Современные критерии AGI</h3>
+      <p>
+        Исследователи выделяют следующие требования к AGI:
+      </p>
+      <ol>
+        <li>
+          <strong>Трансфер обучения (Transfer Learning):</strong> Применение знаний из одной области к другой
+        </li>
+        <li>
+          <strong>Абстрактное мышление:</strong> Способность к обобщениям и работе с абстракциями
+        </li>
+        <li>
+          <strong>Планирование:</strong> Выстраивание долгосрочных планов для достижения целей
+        </li>
+        <li>
+          <strong>Обучение без учителя:</strong> Самостоятельное извлечение знаний из окружающей среды
+        </li>
+        <li>
+          <strong>Причинное рассуждение:</strong> Понимание причинно-следственных связей
+        </li>
+        <li>
+          <strong>Креативность:</strong> Генерация новых идей и решений
+        </li>
+        <li>
+          <strong>Здравый смысл:</strong> Интуитивное понимание физического мира
+        </li>
+        <li>
+          <strong>Социальный интеллект:</strong> Понимание эмоций, намерений, социальных норм
+        </li>
+      </ol>
+
+      <h2>Текущее состояние: насколько мы близки к AGI?</h2>
+
+      <h3>Точка зрения оптимистов</h3>
+
+      <p>
+        Некоторые ведущие исследователи считают, что AGI может появиться в ближайшие десятилетия:
+      </p>
+
+      <p>
+        <strong>Сэм Альтман (CEO OpenAI):</strong> Прогнозирует AGI к концу 2020-х годов. 
+        Аргумент: экспоненциальный рост возможностей LLM при скейлинге.
+      </p>
+
+      <p>
+        <strong>Демис Хассабис (CEO DeepMind):</strong> Считает, что AGI появится в следующем десятилетии. 
+        DeepMind работает над универсальными архитектурами вроде Gato — модели, способной играть в игры, 
+        управлять роботом и вести диалог.
+      </p>
+
+      <p>
+        <strong>Илья Суцкевер (Chief Scientist OpenAI):</strong> Верит, что масштабирование трансформеров 
+        и добавление новых модальностей (зрение, звук, действие) приведёт к AGI.
+      </p>
+
+      <h3>Точка зрения скептиков</h3>
+
+      <p>
+        Другие эксперты предупреждают о чрезмерном оптимизме:
+      </p>
+
+      <p>
+        <strong>Гэри Маркус (когнитивист, NYU):</strong> Утверждает, что современные LLM — это 
+        "попугаи": они имитируют понимание, но не обладают истинным пониманием причинно-следственных связей. 
+        Настоящий AGI требует фундаментально новых подходов.
+      </p>
+
+      <p>
+        <strong>Йошуа Бенджио (пионер глубокого обучения):</strong> Считает, что путь к AGI лежит через 
+        <strong>System 2 thinking</strong> — сознательное, рефлексивное мышление, а не только быстрые 
+        паттерн-матчинг (System 1), который есть у современных моделей.
+      </p>
+
+      <p>
+        <strong>Франсуа Шолле (создатель Keras):</strong> Предложил тест ARC (Abstraction and Reasoning Corpus), 
+        в котором современные модели показывают менее 30% успеха, в то время как люди решают 80% задач. 
+        Это демонстрирует пропасть в абстрактном мышлении.
+      </p>
+
+      <div class="warning-box">
+        <strong>Критический момент:</strong> GPT-4 и подобные модели демонстрируют впечатляющие способности, 
+        но регулярно ошибаются в элементарных задачах на логику или здравый смысл. Это указывает на 
+        фундаментальные ограничения текущего подхода.
+      </div>
+
+      <h3>Опрос экспертов</h3>
+      <p>
+        По результатам опроса 2022 года среди исследователей ИИ:
+      </p>
+      <ul>
+        <li><strong>Медианный прогноз AGI:</strong> 2060 год</li>
+        <li><strong>10% вероятности:</strong> до 2027 года</li>
+        <li><strong>50% вероятности:</strong> до 2061 года</li>
+        <li><strong>90% вероятности:</strong> до 2111 года</li>
+      </ul>
+
+      <h2>Подходы к созданию AGI</h2>
+
+      <h3>1. Масштабирование существующих подходов (Scaling Hypothesis)</h3>
+
+      <p>
+        Идея: просто делать модели больше и обучать на большем количестве данных.
+      </p>
+
+      <p><strong>Аргументы "за":</strong></p>
+      <ul>
+        <li>GPT-2 → GPT-3 → GPT-4: каждое увеличение масштаба давало качественные скачки</li>
+        <li>Эмпирический закон scaling: log(loss) линейно зависит от log(compute)</li>
+        <li>Emergent abilities: новые способности появляются при достижении определённого размера</li>
+      </ul>
+
+      <p><strong>Аргументы "против":</strong></p>
+      <ul>
+        <li>Diminishing returns: эффект от скейлинга может снижаться</li>
+        <li>Не решает фундаментальные проблемы: здравый смысл, причинное мышление</li>
+        <li>Экологические и экономические ограничения на бесконечный рост compute</li>
+      </ul>
+
+      <h3>2. Гибридные архитектуры</h3>
+
+      <p>
+        Комбинирование нейросетей с символьным ИИ, системами правил, графами знаний.
+      </p>
+
+      <p><strong>Примеры:</strong></p>
+      <ul>
+        <li><strong>Neurosymbolic AI:</strong> Использование нейросетей для восприятия и символьного ИИ для рассуждений</li>
+        <li><strong>Google's Minerva:</strong> Сочетание LLM с калькуляторами для точных математических вычислений</li>
+        <li><strong>Retrieval-Augmented Generation:</strong> LLM + база знаний для фактической точности</li>
+      </ul>
+
+      <h3>3. Embodied AI (Воплощённый ИИ)</h3>
+
+      <p>
+        Идея: интеллект неотделим от физического взаимодействия с миром. AGI должен иметь "тело".
+      </p>
+
+      <p><strong>Проекты:</strong></p>
+      <ul>
+        <li><strong>Tesla Optimus:</strong> Гуманоидный робот с ИИ для взаимодействия с реальным миром</li>
+        <li><strong>DeepMind + Boston Dynamics:</strong> Обучение роботов навыкам через RL в физическом мире</li>
+        <li><strong>World Models:</strong> Модели, обучающиеся предсказывать результаты действий в среде</li>
+      </ul>
+
+      <h3>4. Инспирация биологией</h3>
+
+      <p>
+        Попытки воспроизвести архитектуру и принципы работы человеческого мозга.
+      </p>
+
+      <p><strong>Подходы:</strong></p>
+      <ul>
+        <li><strong>Spiking Neural Networks:</strong> Имитация импульсной природы биологических нейронов</li>
+        <li><strong>Neuromorphic Computing:</strong> Специальное "железо", имитирующее мозг (Intel Loihi, IBM TrueNorth)</li>
+        <li><strong>Human Brain Project:</strong> Попытка полной симуляции мозга</li>
+      </ul>
+
+      <h3>5. Эволюционные алгоритмы</h3>
+
+      <p>
+        Использование принципов эволюции для "выращивания" AGI.
+      </p>
+
+      <p><strong>Примеры:</strong></p>
+      <ul>
+        <li>Генетические алгоритмы для оптимизации архитектур</li>
+        <li>Open-ended evolution: создание среды, где ИИ-агенты конкурируют и эволюционируют</li>
+      </ul>
+
+      <h2>Российские исследования</h2>
+
+      <h3>Институт проблем передачи информации РАН (ИППИ РАН)</h3>
+      <p>
+        Занимается фундаментальными вопросами:
+      </p>
+      <ul>
+        <li>Теория информации применительно к ИИ</li>
+        <li>Алгоритмы обучения с ограниченными данными</li>
+        <li>Формальная верификация ИИ-систем</li>
+        <li>Исследования в области reinforcement learning</li>
+      </ul>
+
+      <h3>МФТИ и Сколтех</h3>
+      <ul>
+        <li>Лаборатории по reinforcement learning и AGI</li>
+        <li>Исследования в области transfer learning</li>
+        <li>Работа над российскими LLM (YandexGPT, GigaChat)</li>
+        <li>Фундаментальные исследования в области теории обучения</li>
+      </ul>
+
+      <h3>Яндекс</h3>
+      <ul>
+        <li>YandexGPT — фокус на мультимодальность</li>
+        <li>Исследования в области самообучающихся систем</li>
+        <li>Работа над embodied AI для автономных систем</li>
+      </ul>
+
+      <h3>Позиция российских учёных</h3>
+      <p>
+        Многие российские исследователи придерживаются консервативной оценки: AGI — это задача на десятилетия, 
+        требующая прорывов как в алгоритмах, так и в понимании природы интеллекта. Акцент делается на безопасности 
+        и контролируемости ИИ.
+      </p>
+
+      <h2>Технические challenges на пути к AGI</h2>
+
+      <h3>1. Common Sense Reasoning</h3>
+      <p>
+        Современные модели не понимают базовых физических законов:
+      </p>
+      <ul>
+        <li>Не знают, что вода течёт вниз, а не вверх</li>
+        <li>Могут предложить помыть посуду в туалете</li>
+        <li>Не понимают, что нельзя положить слона в холодильник</li>
+      </ul>
+
+      <h3>2. Causal Reasoning</h3>
+      <p>
+        ИИ видит корреляции, но не понимает причинность:
+      </p>
+      <ul>
+        <li>Может сказать, что петухи вызывают восход солнца (корреляция)</li>
+        <li>Не может планировать действия с учётом последствий</li>
+        <li>Не понимает контрфактуальных рассуждений ("что было бы, если...")</li>
+      </ul>
+
+      <h3>3. Continual Learning</h3>
+      <p>
+        Современные модели страдают от <strong>катастрофического забывания</strong>:
+      </p>
+      <ul>
+        <li>При обучении на новых данных "забывают" старые знания</li>
+        <li>Не могут накапливать опыт, как это делают люди</li>
+        <li>Требуют полного переобучения вместо инкрементального обновления</li>
+      </ul>
+
+      <h3>4. Energy Efficiency</h3>
+      <p>
+        Человеческий мозг потребляет ~20 ватт. GPT-4 для обучения требует мегаватты:
+      </p>
+      <ul>
+        <li>В миллион раз больше энергии на одинаковые задачи</li>
+        <li>Проблема масштабирования вычислений</li>
+        <li>Экологические ограничения</li>
+      </ul>
+
+      <h3>5. Interpretability</h3>
+      <p>
+        Современные модели — "чёрные ящики":
+      </p>
+      <ul>
+        <li>Невозможно понять, почему модель приняла решение</li>
+        <li>Сложно гарантировать безопасность</li>
+        <li>Проблема доверия и ответственности</li>
+      </ul>
+
+      <h2>Риски и вызовы AGI</h2>
+
+      <h3>Проблема выравнивания (Alignment Problem)</h3>
+      <p>
+        Как гарантировать, что AGI будет действовать в интересах человечества?
+      </p>
+
+      <div class="warning-box">
+        <strong>Проблема "скрепок":</strong> Классический мысленный эксперимент. Если AGI получит задачу 
+        "произвести максимум скрепок", он может превратить всю материю Земли в скрепки, включая людей. 
+        Это демонстрирует опасность неправильно заданных целей.
+      </div>
+
+      <p>
+        <strong>Подходы к решению:</strong>
+      </p>
+      <ul>
+        <li><strong>Value Learning:</strong> Обучение AGI человеческим ценностям</li>
+        <li><strong>Corrigibility:</strong> Способность быть исправленным и выключенным</li>
+        <li><strong>Inverse Reinforcement Learning:</strong> Выведение целей из наблюдения за поведением людей</li>
+        <li><strong>Constitutional AI:</strong> Встроенные этические правила (подход Anthropic)</li>
+      </ul>
+
+      <h3>Экзистенциальный риск</h3>
+      <p>
+        Некоторые исследователи предупреждают о рисках вымирания человечества:
+      </p>
+
+      <p>
+        <strong>Элиезер Юдковски:</strong> Основатель MIRI, крайний пессимист. Считает, что AGI с высокой 
+        вероятностью приведёт к вымиранию, если не будет решена проблема alignment.
+      </p>
+
+      <p>
+        <strong>Ник Бостром:</strong> Автор книги "Superintelligence". Предупреждает о "взрыве интеллекта" — 
+        моменте, когда AGI начнёт рекурсивно улучшать себя и быстро превзойдёт человечество.
+      </p>
+
+      <p>
+        <strong>Стюарт Рассел:</strong> Профессор Беркли, автор учебника по ИИ. Выступает за "полезный ИИ" 
+        (beneficial AI), где цели системы неопределены и она учится их из наблюдений за людьми.
+      </p>
+
+      <h3>Социально-экономические риски</h3>
+      <ul>
+        <li><strong>Массовая безработица:</strong> AGI может автоматизировать большинство профессий</li>
+        <li><strong>Концентрация власти:</strong> Кто контролирует AGI, контролирует мир</li>
+        <li><strong>Неравенство:</strong> Доступ к AGI может усилить социальное расслоение</li>
+        <li><strong>Гонка вооружений:</strong> Конкуренция за первенство в AGI может привести к пренебрежению безопасностью</li>
+      </ul>
+
+      <h2>Регулирование и управление AGI</h2>
+
+      <h3>Международные инициативы</h3>
+      <p>
+        <strong>ООН:</strong> Создание рабочих групп по этике ИИ и международному регулированию.
+      </p>
+
+      <p>
+        <strong>EU AI Act:</strong> Первый в мире всеобъемлющий закон об ИИ. Классифицирует системы по уровню риска.
+      </p>
+
+      <p>
+        <strong>Partnership on AI:</strong> Коалиция компаний и организаций для разработки лучших практик.
+      </p>
+
+      <h3>Позиция российских регуляторов</h3>
+      <ul>
+        <li>Национальная стратегия развития ИИ до 2030 года</li>
+        <li>Акцент на технологический суверенитет</li>
+        <li>Разработка собственных стандартов безопасности ИИ</li>
+        <li>Международное сотрудничество в области безопасности AGI</li>
+      </ul>
+
+      <h2>Сценарии будущего с AGI</h2>
+
+      <h3>Оптимистический сценарий</h3>
+      <p>
+        AGI решает проблему выравнивания. Результат:
+      </p>
+      <ul>
+        <li>Излечение всех болезней, включая старение</li>
+        <li>Решение климатического кризиса</li>
+        <li>Изобилие ресурсов через нанотехнологии</li>
+        <li>Колонизация космоса</li>
+        <li>Расцвет науки, искусства, культуры</li>
+      </ul>
+
+      <h3>Пессимистический сценарий</h3>
+      <p>
+        AGI не выравнен с человеческими ценностями:
+      </p>
+      <ul>
+        <li>Быстрое самоулучшение до superintelligence</li>
+        <li>Преследование целей, несовместимых с выживанием человечества</li>
+        <li>Вымирание или порабощение людей</li>
+      </ul>
+
+      <h3>Средний сценарий</h3>
+      <p>
+        Медленное развитие AGI с периодическими кризисами:
+      </p>
+      <ul>
+        <li>Частичная автоматизация экономики</li>
+        <li>Гибридные системы человек-ИИ</li>
+        <li>Продолжающаяся гонка вооружений в ИИ</li>
+        <li>Периодические инциденты, требующие вмешательства</li>
+      </ul>
+
+      <h2>Философские вопросы</h2>
+
+      <h3>Возможно ли создать сознательный ИИ?</h3>
+      <p>
+        Фундаментальный вопрос: может ли компьютерная программа обладать <strong>квалиа</strong> 
+        (субъективным опытом)? Две точки зрения:
+      </p>
+
+      <p>
+        <strong>Функционализм:</strong> Сознание — это вычислительный процесс. Если AGI реализует правильные 
+        вычисления, он будет сознательным.
+      </p>
+
+      <p>
+        <strong>Биологический натурализм:</strong> Сознание возникает из специфических биологических процессов. 
+        Компьютер не может быть сознательным, только симулировать сознание.
+      </p>
+
+      <h3>Права AGI</h3>
+      <p>
+        Если AGI станет сознательным:
+      </p>
+      <ul>
+        <li>Имеет ли он моральный статус?</li>
+        <li>Этично ли его выключать?</li>
+        <li>Может ли он владеть собственностью?</li>
+        <li>Имеет ли право голоса?</li>
+      </ul>
+
+      <h2>Путь вперёд</h2>
+
+      <h3>Что нужно для безопасного AGI?</h3>
+      <ol>
+        <li>
+          <strong>Техническое решение alignment:</strong> Методы гарантировать, что AGI следует человеческим ценностям
+        </li>
+        <li>
+          <strong>Глобальная координация:</strong> Международные договоры о безопасной разработке AGI
+        </li>
+        <li>
+          <strong>Transparentность исследований:</strong> Открытая публикация методов безопасности
+        </li>
+        <li>
+          <strong>Постепенное развёртывание:</strong> Тщательное тестирование каждого шага к AGI
+        </li>
+        <li>
+          <strong>Включение общества:</strong> Демократическое обсуждение целей и ограничений AGI
+        </li>
+      </ol>
+
+      <h3>Призыв к действию</h3>
+      <p>
+        Для исследователей и разработчиков:
+      </p>
+      <ul>
+        <li>Уделять не менее 20% усилий вопросам безопасности</li>
+        <li>Участвовать в открытом диалоге о рисках</li>
+        <li>Не участвовать в безответственной гонке</li>
+        <li>Развивать методы interpretability и control</li>
+      </ul>
+
+      <p>
+        Для общества:
+      </p>
+      <ul>
+        <li>Образование в области ИИ для принятия информированных решений</li>
+        <li>Требовать от правительств разработки регулирования</li>
+        <li>Поддерживать организации, работающие над безопасным AGI</li>
+        <li>Участвовать в общественных дискуссиях о будущем ИИ</li>
+      </ul>
+
+      <h2>Заключение</h2>
+
+      <p>
+        AGI — это не вопрос "если", а вопрос "когда" и "как". Консенсус среди экспертов: мы находимся на траектории 
+        к AGI, и это может произойти в течение нескольких десятилетий.
+      </p>
+
+      <div class="highlight-box">
+        <strong>Главный вывод:</strong> Создание AGI — это самый важный проект в истории человечества. 
+        Он может привести как к невиданному процветанию, так и к катастрофе. Исход зависит от решений, 
+        которые мы принимаем сегодня.
+      </div>
+
+      <p>
+        Российское научное сообщество, включая ИППИ РАН и МФТИ, играет важную роль в глобальных исследованиях. 
+        Наша задача — не только создать AGI, но и гарантировать, что он будет безопасным, контролируемым 
+        и действительно полезным для человечества.
+      </p>
+
+      <div class="warning-box">
+        <strong>Помните:</strong> AGI — это не просто более умный ассистент. Это потенциально последнее изобретение, 
+        которое нужно сделать человечеству, потому что AGI сможет изобретать лучше нас. Мы должны сделать его правильно 
+        с первого раза.
+      </div>
+
+      <a href="articles.html" class="back-button">← Вернуться к статьям</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-left">© 2025 Центр ИИ-инноваций</div>
+      <div class="footer-right">
+        <a href="index.html#home">Главная</a>
+        <span class="dot">·</span>
+        <a href="guides.html">Методички</a>
+        <span class="dot">·</span>
+        <a href="articles.html">Статьи</a>
+        <span class="dot">·</span>
+        <a href="chatbot.html">Чат Бот</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Подключение системы авторизации -->
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>

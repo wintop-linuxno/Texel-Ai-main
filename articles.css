@@ -1,0 +1,155 @@
+/* ===== ФОН (синий сверху → белый, переход с 10%) ===== */
+body {
+  background: linear-gradient(
+    180deg,
+    #2F80FF 0%,     /* яркий синий сверху */
+    #4FA3FF 35%,    /* начало плавного перехода */
+    #A8D4FF 70%,    /* мягкое высветление */
+    #EAF6FF 100%    /* белый низ */
+  );
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Отступ под фиксированный header */
+main {
+  padding-top: 120px;
+  flex: 1;
+}
+
+/* ===== СЕКЦИЯ ===== */
+.articles-section {
+  padding: 80px 0;
+}
+
+/* Заголовок статьи — БЕЛЫЙ, как ты просил */
+.section-title {
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Описание — беловатый */
+.section-desc {
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  font-size: 18px;
+}
+
+/* ===== GRID ===== */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 32px;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.article-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+  transition: all 0.35s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 38px rgba(0,0,0,0.25);
+}
+
+/* ===== ТЕКСТ В КАРТОЧКЕ ===== */
+.article-title,
+.article-desc,
+.article-source {
+  color: #0050d8;  /* тёмно-синий */
+}
+
+.article-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.article-desc {
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.article-source {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.article-source a {
+  color: #0050d8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article-source a:hover {
+  text-decoration: underline;
+}
+
+/* ===== КНОПКА "ЧИТАТЬ ПОЛНОСТЬЮ" ===== */
+.read-btn {
+  display: inline-block;
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #ffffff, #c7e1ff);
+  color: #0050d8;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 16px;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+}
+
+.read-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #ffffff, #e4d2ff);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0f172a;
+  padding: 24px 0;
+  margin-top: auto;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 32px;
+  }
+  .section-desc {
+    font-size: 16px;
+  }
+  .article-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 28px;
+  }
+  .article-title {
+    font-size: 22px;
+  }
+  .read-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

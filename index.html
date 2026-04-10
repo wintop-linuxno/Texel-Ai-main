@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texel Ai Nexus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== Обновлённый HEADER и модалка AUTH ===== -->
+
+<header class="header">
+  <nav class="navbar container">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="brand-logo">
+          <img src="pic/logo-texel.png" alt="Texel logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+       
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html#home">Главная</a></li>
+      <li><a href="guides.html">Методички</a></li>
+      <li><a href="articles.html">Статьи</a></li>
+      <li><a href="chatbot.html">Чат Бот</a></li>
+    </ul>
+
+    <a class="profile-icon" href="#auth-modal">
+      <span class="profile-initial">Войти</span>
+    </a>
+  </nav>
+</header>
+
+<!-- ===== МОДАЛКА АВТОРИЗАЦИИ / РЕГИСТРАЦИИ ===== -->
+
+<section id="auth-modal" class="auth-modal-wrapper">
+  <div class="auth-modal-overlay"></div>
+  <div class="auth-modal-card">
+    <a href="#close" class="auth-close-btn">✕</a>
+
+    <div class="auth-modal-inner">
+      <div class="auth-head">
+        <div class="auth-eyebrow">Доступ в платформу</div>
+        <h2 class="auth-title">Вход / Регистрация</h2>
+        <p class="auth-desc">
+          Создай профиль, чтобы сохранять методички, следить за прогрессом и получать ранний доступ к инструментам ИИ.
+        </p>
+      </div>
+
+      <div class="auth-forms">
+
+        <!-- ВХОД -->
+        <div class="auth-block">
+          <h3 class="auth-block-title">Вход</h3>
+          <form id="login-form">
+            <label class="auth-field">
+              <span class="auth-label">Email</span>
+              <input 
+                type="email" 
+                id="login-email"
+                class="auth-input" 
+                placeholder="you@example.com" 
+                required 
+              />
+            </label>
+
+            <label class="auth-field">
+              <span class="auth-label">Пароль</span>
+              <input 
+                type="password" 
+                id="login-password"
+                class="auth-input" 
+                placeholder="••••••••" 
+                required 
+              />
+            </label>
+
+            <button type="submit" class="auth-btn">Войти</button>
+          </form>
+        </div>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <div class="auth-block">
+          <h3 class="auth-block-title">Регистрация</h3>
+          <form id="register-form">
+            <label class="auth-field">
+              <span class="auth-label">Email</span>
+              <input 
+                type="email" 
+                id="register-email"
+                class="auth-input" 
+                placeholder="you@example.com" 
+                required 
+              />
+            </label>
+
+            <label class="auth-field">
+              <span class="auth-label">Пароль</span>
+              <input 
+                type="password" 
+                id="register-password"
+                class="auth-input" 
+                placeholder="Придумайте пароль (мин. 6 символов)" 
+                required 
+                minlength="6"
+              />
+            </label>
+
+            <button type="submit" class="auth-btn">Создать аккаунт</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="auth-hint">
+        Все данные надёжно защищены и хранятся в Firebase
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="close"></section>
+
+ <main>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-inner container">
+        <div class="hero-content">
+
+          <h1 class="hero-title">
+            Texel Ai Nexus: Твой<br/>
+            код доступа к<br/>
+            профессии будущего.
+          </h1>
+
+          <a href="#features" class="cta-btn">Узнать больше</a>
+
+          <div class="hero-tags">
+            <span class="hero-tag">Машинное обучение</span>
+            <span class="hero-tag">Компьютерное зрение</span>
+            <span class="hero-tag">Обработка языка</span>
+            <span class="hero-tag">3D-технологии</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" class="features">
+        <div class="container">
+          <h2 class="features-title">Начни обучение уже сейчас</h2>
+
+          <div class="features-grid">
+
+            <!-- Карточка 1: Машинное обучение -->
+            <article class="feature-card">
+              <div class="feature-head">
+                <h3 class="feature-name">Машинное обучение</h3>
+              </div>
+              <p class="feature-text">
+                Освой основы ML: от линейной регрессии до нейронных сетей. 
+                Изучи алгоритмы обучения с учителем и без, научись работать с TensorFlow и PyTorch.
+              
+              </p>
+            </article>
+
+            <!-- Карточка 2: Компьютерное зрение -->
+            <article class="feature-card">
+              <div class="feature-head">
+                <h3 class="feature-name">Компьютерное зрение</h3>
+              </div>
+              <p class="feature-text">
+                Научи компьютер "видеть" и понимать изображения. Распознавание объектов, 
+                сегментация, детекция лиц, 3D-реконструкция.
+              </p>
+            </article>
+
+            <!-- Карточка 3: Обработка естественного языка -->
+            <article class="feature-card">
+              <div class="feature-head">
+                <h3 class="feature-name">Обработка языка</h3>
+              </div>
+              <p class="feature-text">
+                Создавай умные чат-боты и языковые модели. Изучи трансформеры, BERT, GPT. 
+                Работай с текстом: классификация, генерация, перевод, анализ тональности. 
+                
+              </p>
+            </article>
+
+            <!-- Карточка 4: 3D-технологии и AI -->
+            <article class="feature-card">
+              <div class="feature-head">
+                <h3 class="feature-name">3D и AI</h3>
+              </div>
+              <p class="feature-text">
+                Погрузись в мир 3D-сканирования и обработки пространственных данных. 
+                Реконструкция моделей, обработка облаков точек, генеративные 3D-модели. 
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div class="footer-left">
+        © 2025 Texel Ai Nexus
+      </div>
+      <div class="footer-right">
+        <a href="#home">Главная</a>
+        <span class="dot">·</span>
+        <a href="guides.html">Методички</a>
+        <span class="dot">·</span>
+        <a href="#articles">Статьи</a>
+        <span class="dot">·</span>
+        <a href="chatbot.html">Чат Бот</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Подключение системы авторизации -->
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>
