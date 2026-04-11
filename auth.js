@@ -1,48 +1,36 @@
 // ========================================
-// TEXEL AI NEXUS - СИСТЕМА АВТОРИЗАЦИИ
+// TEXEL AI NEXUS - АВТОРИЗАЦИЯ ЧЕРЕЗ POSTGRESQL
 // ========================================
-// Этот файл управляет регистрацией, входом и выходом пользователей
-// Использует Firebase Authentication для безопасного хранения данных
+// Учебная версия: работает с PostgreSQL через PHP API
+// Пароли хэшируются с помощью password_hash (PHP)
+// ⚠️ Для учебного проекта!
 
-// Импорт необходимых модулей Firebase
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-import { 
-  getAuth, 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged 
-} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-
-// ========================================
-// КОНФИГУРАЦИЯ FIREBASE
-// ========================================
-// ⚠️ ВАЖНО: Замените эти данные на свои после создания проекта Firebase
-// Инструкции по получению конфигурации:
-// 1. Перейдите на https://console.firebase.google.com/
-// 2. Создайте новый проект или выберите существующий
-// 3. Перейдите в Project Settings > General
-// 4. Прокрутите вниз до раздела "Your apps"
-// 5. Нажмите на иконку </> (Web)
-// 6. Зарегистрируйте приложение и скопируйте конфигурацию сюда
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBlkhwDNcjQMti4szyO4L8KMmujFnKug0o",
-  authDomain: "ai-texel.firebaseapp.com",
-  projectId: "ai-texel",
-  storageBucket: "ai-texel.firebasestorage.app",
-  messagingSenderId: "733179755022",
-  appId: "1:733179755022:web:d47113c13bac95a1d99a5f",
-  measurementId: "G-RB0RZ0H74G"
-};
-
-// Инициализация Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const API_URL = 'api'; // Путь к PHP файлам
 
 // ========================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 // ========================================
+
+/**
+ * Получает текущего авторизованного пользователя из localStorage
+ * @returns {object|null}
+ */
+function getCurrentUser() {
+  const user = localStorage.getItem('texel_current_user');
+  return user ? JSON.parse(user) : null;
+}
+
+/**
+ * Устанавливает текущего пользователя в localStorage
+ * @param {object|null} user 
+ */
+function setCurrentUser(user) {
+  if (user) {
+    localStorage.setItem('texel_current_user', JSON.stringify(user));
+  } else {
+    localStorage.removeItem('texel_current_user');
+  }
+}
 
 /**
  * Показывает уведомление пользователю
@@ -50,12 +38,10 @@ const auth = getAuth(app);
  * @param {string} type - Тип: 'success', 'error', 'info'
  */
 function showNotification(message, type = 'info') {
-  // Создаём элемент уведомления
   const notification = document.createElement('div');
   notification.className = `notification notification-${type}`;
   notification.textContent = message;
   
-  // Добавляем стили
   notification.style.cssText = `
     position: fixed;
     top: 100px;
@@ -73,7 +59,6 @@ function showNotification(message, type = 'info') {
   
   document.body.appendChild(notification);
   
-  // Автоматически удаляем через 4 секунды
   setTimeout(() => {
     notification.style.animation = 'slideOutRight 0.3s ease-in';
     setTimeout(() => notification.remove(), 300);
@@ -82,8 +67,6 @@ function showNotification(message, type = 'info') {
 
 /**
  * Валидация email
- * @param {string} email
- * @returns {boolean}
  */
 function isValidEmail(email) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -92,8 +75,6 @@ function isValidEmail(email) {
 
 /**
  * Валидация пароля
- * @param {string} password
- * @returns {object} - {valid: boolean, message: string}
  */
 function validatePassword(password) {
   if (password.length < 6) {
@@ -103,47 +84,39 @@ function validatePassword(password) {
 }
 
 /**
- * Обновление интерфейса в зависимости от статуса авторизации
- * @param {object|null} user - Объект пользователя или null
- * @param {boolean} isNewLogin - Флаг реального входа (не просто проверка статуса)
+ * Обновление интерфейса
  */
 function updateUI(user, isNewLogin = false) {
   const profileIcon = document.querySelector('.profile-icon');
   const profileInitial = document.querySelector('.profile-initial');
   
+  if (!profileIcon || !profileInitial) return;
+  
   if (user) {
-    // Пользователь авторизован
     const email = user.email;
     const initial = email.charAt(0).toUpperCase();
     
     profileInitial.textContent = initial;
-    profileIcon.href = '#profile-menu'; // Можно добавить меню профиля
+    profileIcon.href = '#profile-menu';
     
-    // Закрываем модальное окно авторизации
-    window.location.hash = '#close';
-    
-    // Показываем уведомление ТОЛЬКО при реальном входе, не при каждой загрузке страницы
     if (isNewLogin) {
       showNotification(`Добро пожаловать, ${email}!`, 'success');
     }
     
-    // Можно добавить кнопку выхода
     addLogoutButton();
   } else {
-    // Пользователь не авторизован
     profileInitial.textContent = 'Войти';
     profileIcon.href = '#auth-modal';
   }
 }
 
 /**
- * Добавляет кнопку выхода в шапку
+ * Добавляет кнопку выхода
  */
 function addLogoutButton() {
   const profileIcon = document.querySelector('.profile-icon');
   
-  // Проверяем, не добавлена ли уже кнопка
-  if (document.querySelector('.logout-button')) return;
+  if (!profileIcon || document.querySelector('.logout-button')) return;
   
   const logoutBtn = document.createElement('button');
   logoutBtn.className = 'logout-button';
@@ -181,8 +154,7 @@ function addLogoutButton() {
 // ========================================
 
 /**
- * Обработчик регистрации
- * @param {Event} e
+ * Регистрация пользователя
  */
 async function handleRegister(e) {
   e.preventDefault();
@@ -191,7 +163,6 @@ async function handleRegister(e) {
   const password = document.getElementById('register-password').value;
   const submitBtn = e.target.querySelector('button[type="submit"]');
   
-  // Валидация
   if (!isValidEmail(email)) {
     showNotification('Пожалуйста, введите корректный email', 'error');
     return;
@@ -208,34 +179,31 @@ async function handleRegister(e) {
   submitBtn.textContent = 'Регистрация...';
   
   try {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const response = await fetch(`${API_URL}/register.php`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
     
-    // Показываем приветствие при регистрации
-    showNotification('Регистрация успешна! Добро пожаловать!', 'success');
+    const data = await response.json();
     
-    // Помечаем что это новый вход для updateUI
-    window._justLoggedIn = true;
-    
-    // Очищаем форму
-    e.target.reset();
-  } catch (error) {
-    let errorMessage = 'Ошибка регистрации';
-    
-    switch (error.code) {
-      case 'auth/email-already-in-use':
-        errorMessage = 'Этот email уже зарегистрирован';
-        break;
-      case 'auth/invalid-email':
-        errorMessage = 'Некорректный формат email';
-        break;
-      case 'auth/weak-password':
-        errorMessage = 'Слишком слабый пароль';
-        break;
-      default:
-        errorMessage = `Ошибка: ${error.message}`;
+    if (!response.ok) {
+      throw new Error(data.error || 'Ошибка регистрации');
     }
     
-    showNotification(errorMessage, 'error');
+    // Сохраняем пользователя в localStorage
+    const user = data.user;
+    setCurrentUser(user);
+    showNotification('Регистрация успешна! Добро пожаловать!', 'success');
+    
+    window._justLoggedIn = true;
+    updateUI(user, true);
+    
+    e.target.reset();
+  } catch (error) {
+    showNotification(error.message, 'error');
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Создать аккаунт';
@@ -243,8 +211,7 @@ async function handleRegister(e) {
 }
 
 /**
- * Обработчик входа
- * @param {Event} e
+ * Вход пользователя
  */
 async function handleLogin(e) {
   e.preventDefault();
@@ -253,7 +220,6 @@ async function handleLogin(e) {
   const password = document.getElementById('login-password').value;
   const submitBtn = e.target.querySelector('button[type="submit"]');
   
-  // Валидация
   if (!isValidEmail(email)) {
     showNotification('Пожалуйста, введите корректный email', 'error');
     return;
@@ -269,37 +235,31 @@ async function handleLogin(e) {
   submitBtn.textContent = 'Вход...';
   
   try {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const response = await fetch(`${API_URL}/login.php`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
     
-    // Показываем успешный вход
-    showNotification('Вход выполнен успешно!', 'success');
+    const data = await response.json();
     
-    // Помечаем что это новый вход для updateUI
-    window._justLoggedIn = true;
-    
-    // Очищаем форму
-    e.target.reset();
-  } catch (error) {
-    let errorMessage = 'Ошибка входа';
-    
-    switch (error.code) {
-      case 'auth/user-not-found':
-        errorMessage = 'Пользователь не найден';
-        break;
-      case 'auth/wrong-password':
-        errorMessage = 'Неверный пароль';
-        break;
-      case 'auth/invalid-email':
-        errorMessage = 'Некорректный формат email';
-        break;
-      case 'auth/user-disabled':
-        errorMessage = 'Аккаунт заблокирован';
-        break;
-      default:
-        errorMessage = `Ошибка: ${error.message}`;
+    if (!response.ok) {
+      throw new Error(data.error || 'Ошибка входа');
     }
     
-    showNotification(errorMessage, 'error');
+    // Сохраняем пользователя в localStorage
+    const user = data.user;
+    setCurrentUser(user);
+    showNotification('Вход выполнен успешно!', 'success');
+    
+    window._justLoggedIn = true;
+    updateUI(user, true);
+    
+    e.target.reset();
+  } catch (error) {
+    showNotification(error.message, 'error');
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = 'Войти';
@@ -307,87 +267,55 @@ async function handleLogin(e) {
 }
 
 /**
- * Обработчик выхода
+ * Выход
  */
-async function handleLogout() {
-  try {
-    await signOut(auth);
-    showNotification('Вы успешно вышли из аккаунта', 'info');
-    
-    // Удаляем кнопку выхода
-    const logoutBtn = document.querySelector('.logout-button');
-    if (logoutBtn) logoutBtn.remove();
-  } catch (error) {
-    showNotification('Ошибка при выходе: ' + error.message, 'error');
-  }
+function handleLogout() {
+  setCurrentUser(null);
+  showNotification('Вы успешно вышли из аккаунта', 'info');
+  
+  const logoutBtn = document.querySelector('.logout-button');
+  if (logoutBtn) logoutBtn.remove();
+  
+  updateUI(null);
 }
 
 // ========================================
 // ИНИЦИАЛИЗАЦИЯ
 // ========================================
 
-/**
- * Инициализация системы авторизации
- */
 function initAuth() {
-  // Получаем формы
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
   
   if (!loginForm || !registerForm) {
-    console.error('Формы авторизации не найдены. Проверьте HTML.');
+    console.error('Формы авторизации не найдены.');
     return;
   }
   
-  // Подключаем обработчики
   loginForm.addEventListener('submit', handleLogin);
   registerForm.addEventListener('submit', handleRegister);
   
-  // Отслеживаем изменения статуса авторизации
-  onAuthStateChanged(auth, (user) => {
-    // Проверяем флаг "только что вошли"
-    const isNewLogin = window._justLoggedIn || false;
-    
-    // Обновляем UI (приветствие показывается только если isNewLogin = true)
-    updateUI(user, isNewLogin);
-    
-    // Сбрасываем флаг после использования
-    window._justLoggedIn = false;
-  });
+  const currentUser = getCurrentUser();
+  updateUI(currentUser, false);
   
-  console.log('✅ Система авторизации инициализирована');
+  console.log('✅ Система авторизации через PostgreSQL инициализирована');
 }
 
-// Запускаем инициализацию после загрузки DOM
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initAuth);
 } else {
   initAuth();
 }
 
-// Добавляем стили для анимации уведомлений
 const style = document.createElement('style');
 style.textContent = `
   @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(100px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(100px); }
+    to { opacity: 1; transform: translateX(0); }
   }
-  
   @keyframes slideOutRight {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(100px);
-    }
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(100px); }
   }
 `;
 document.head.appendChild(style);
