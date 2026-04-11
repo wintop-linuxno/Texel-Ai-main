@@ -1,11 +1,11 @@
 // ========================================
-// TEXEL AI NEXUS - АВТОРИЗАЦИЯ ЧЕРЕЗ POSTGRESQL
+// TEXEL AI NEXUS - АВТОРИЗАЦИЯ ЧЕРЕZ POSTGRESQL (DJANGO)
 // ========================================
-// Учебная версия: работает с PostgreSQL через PHP API
-// Пароли хэшируются с помощью password_hash (PHP)
+// Учебная версия: работает с PostgreSQL через Django API
+// Пароли хэшируются стандартными средствами Django
 // ⚠️ Для учебного проекта!
 
-const API_URL = 'api'; // Путь к PHP файлам
+const API_URL = 'http://localhost:8000/api'; // Адрес Django сервера
 
 // ========================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
@@ -179,22 +179,26 @@ async function handleRegister(e) {
   submitBtn.textContent = 'Регистрация...';
   
   try {
-    const response = await fetch(`${API_URL}/register.php`, {
+    const response = await fetch(`${API_URL}/register/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ username: email, email, password })
     });
     
     const data = await response.json();
     
     if (!response.ok) {
-      throw new Error(data.error || 'Ошибка регистрации');
+      throw new Error(data.error || JSON.stringify(data));
     }
     
     // Сохраняем пользователя в localStorage
-    const user = data.user;
+    const user = {
+      id: data.id,
+      username: data.username,
+      email: data.email
+    };
     setCurrentUser(user);
     showNotification('Регистрация успешна! Добро пожаловать!', 'success');
     
@@ -235,12 +239,12 @@ async function handleLogin(e) {
   submitBtn.textContent = 'Вход...';
   
   try {
-    const response = await fetch(`${API_URL}/login.php`, {
+    const response = await fetch(`${API_URL}/login/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ username: email, password })
     });
     
     const data = await response.json();
@@ -250,7 +254,11 @@ async function handleLogin(e) {
     }
     
     // Сохраняем пользователя в localStorage
-    const user = data.user;
+    const user = {
+      id: data.id,
+      username: data.username,
+      email: data.email
+    };
     setCurrentUser(user);
     showNotification('Вход выполнен успешно!', 'success');
     
